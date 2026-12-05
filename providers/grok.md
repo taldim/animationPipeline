@@ -47,3 +47,24 @@ so grab each before starting the next.
 - Escape closes the post. Don't use it on Grok's survey popup; navigate back instead.
 - Regenerate on a video post makes another take of the same prompt. Extend continues a
   video that ends too early.
+
+## Seen in December 2026 (may change)
+Notes from one project's run of about 200 image-to-video clips on one subscription account.
+- **Video:** 24 fps. Lengths 6, 10 and 15 s; resolutions 480p, 720p and 1080p. A 15 s clip
+  gives room to do the key move twice and still return to the start pose.
+- **The composer can reset** the length to 6 s (and the mode to image). Check mode,
+  resolution and length before every submit.
+- **Limits:** on the subscription the video limit counted videos, not seconds, and the
+  "N videos left" label was not reliable. There is a weekly allowance as well as a shorter
+  one; image generation has its own. A refused submit shows "Usage limit reached" at about
+  50% progress, and retrying does not help: wait for the reset.
+- **Downloads:** after clicking Download, wait a few seconds before navigating away, or
+  the file is lost.
+- **Long prompts:** prompts of about 3,600 characters froze the page. 2,000 to 3,000
+  worked.
+- **Extend** continued from the exact last frame, but in the one try the character turned
+  to the camera and gained a prop.
+- **Start image:** a figure inside a box of a different green went with zooming in.
+  Use `pipeline/start_image.py` (see "The start image" in `docs/PIPELINE.md`).
+- **Image to video changes the size:** a 1792x1008 start image gives a 1280x704 video at
+  720p, so measure clips against the image in fractions of the frame, not pixels.

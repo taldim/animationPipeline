@@ -8,5 +8,20 @@
   "video_id": "conversation id: the value of ?conversation= in the video post URL",
   "video_seconds": 6,
   "video_resolution": "720p",
-  "wide_aspect": "16:9"
+  "wide_aspect": "16:9",
+  "video_fps": 24,
+  "video_lengths": [
+    6,
+    10,
+    15
+  ],
+  "start_size": [
+    1792,
+    1008
+  ],
+  "background_rgb": [
+    43,
+    174,
+    62
+  ]
 }

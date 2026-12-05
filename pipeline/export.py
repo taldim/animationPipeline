@@ -15,7 +15,7 @@ import json
 
 from PIL import Image
 
-from paths import CONFIG, action_dir, load_config, load_selection
+from paths import CONFIG, action_dir, load_config, load_selection, numbered_frames
 
 DEFAULT_TOLERANCE = 90
 PAD = 2
@@ -46,7 +46,7 @@ def main() -> None:
     args = parser.parse_args()
 
     folder = action_dir(args.character, args.action)
-    frames = sorted((folder / "final").glob("frame_*.png"))
+    frames = numbered_frames(folder / "final")
     if not frames:
         raise SystemExit(f"No frames in {folder / 'final'}: run pick.py first")
     keyed = [key(Image.open(f), args.tolerance) for f in frames]

@@ -73,4 +73,7 @@ The provider's UI steps and where `<id>` comes from: `providers/<provider>.md`.
 | `providers/` | One `.json` + `.md` per art AI. `providers/README.md` explains how to add one |
 | `characters/` | Your characters and all generated output (git-ignored) |
 | `docs/PIPELINE.md` | The full reference: flow, prompt-writing tips, files, feedback levels |
+| `docs/METHOD.md` | The working method for a full character: stages and gates, start image, prompts, checks, quota |
+| `docs/CHECKLISTS.md` | Pre-flight and QA checklists to tick per character and per clip |
+| `docs/SCRIPT-PROMPTS.md` | Optional second-by-second video prompts, with wording that worked and words to avoid |
 | `.claude/skills/` | The three Claude Code skills |
