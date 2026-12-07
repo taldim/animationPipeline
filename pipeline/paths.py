@@ -33,8 +33,18 @@ def action_dir(character: str, action: str) -> Path:
     return folder
 
 
+def frame_number(path: Path) -> int:
+    """frame_07.png -> 7. ffmpeg writes frame_%02d, so a clip over 99 frames has frame_100.png."""
+    return int(path.stem.split("_")[1])
+
+
+def numbered_frames(folder: Path) -> list:
+    """folder/frame_*.png in frame order. Sorting by name puts frame_100 before frame_11."""
+    return sorted(folder.glob("frame_*.png"), key=frame_number)
+
+
 def raw_frames(folder: Path) -> list:
-    return sorted((folder / "frames").glob("frame_*.png"))
+    return numbered_frames(folder / "frames")
 
 
 def frame_path(folder: Path, number: int) -> Path:

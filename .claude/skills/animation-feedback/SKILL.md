@@ -18,6 +18,11 @@ Pipeline reference: `docs/PIPELINE.md`. Tools: `T=pipeline`. Folder:
 1. **Show** what exists.
    - `python $T/review.py <char> <action>` shows the selection; add `--all` for every raw
      frame.
+     For a long clip, use `--from N --to N` (and `--step 2`), with `--crop` so the
+     character is big enough to judge.
+   - For "it zooms", "it grows" or "it gets cut off", measure first:
+     `python $T/check.py <char> <action>`. A small grow is a re-cut and scale at export,
+     not a new video.
    - Read `review/sheet.png` yourself.
    - Give the user the paths of `review/sheet.png` and `review/preview.gif`, so they can
      look and point at frame numbers.
@@ -28,6 +33,7 @@ Pipeline reference: `docs/PIPELINE.md`. Tools: `T=pipeline`. Folder:
 4. **Log** it: append to `<action>/feedback.md`:
    `- <date> | "<user's words>" | level N: <what you changed> | take vNN`.
 5. **Show again** (step 1) with a one-line summary of what changed, and ask if it's right.
+   After a new video (level 3 or 4), run `check.py` on it before showing it.
    Repeat until the user is happy, then run `python $T/pick.py <char> <action>` and
    `python $T/export.py <char> <action>`.
 

@@ -41,6 +41,10 @@ Read `docs/PIPELINE.md` first: it is the source of truth for the flow, files and
    `pose_from` them. For each:
    - upload `reference.png` and run the image prompt
    - check the pose: facing, look, framing
+   - if the pose sits inside a box or seam of a different background colour (a crop or a
+     paste), or should match other actions' size, make a flat start image first:
+     `python $T/start_image.py <pose> characters/<char>/<action>/pose.jpg` (see "The start image" in
+     `docs/PIPELINE.md`), and upload that instead
    - make the video from that image post
 3. **`pose_from` actions:** go back to the source action's image post (note its URL) and
    make each video from it.
@@ -48,11 +52,20 @@ Read `docs/PIPELINE.md` first: it is the source of truth for the flow, files and
    move files by "newest in Downloads".
 
 ## 3. Review
-`grab.py` builds `review/sheet.png` (every frame, numbered). Read it and check:
+First measure the camera: `python $T/check.py <char> <action>` (add `--start <pose image>`;
+`--ends-elsewhere` for an action that ends in another pose). A FAIL on zoom or the edge
+means a new video; a WARN on zoom can be fixed by scaling at export. Report the numbers.
+
+`grab.py` builds `review/sheet.png` (every frame, numbered). For a long clip, look at it
+in parts: `python $T/review.py <char> <action> --from 1 --to 60 --crop`. Read it and check
+(the full list is `docs/CHECKLISTS.md`, part G):
 - it faces the configured direction and stays in place
 - the motion matches the action
 - the look matches the reference, with no props vanishing or morphing
 - the effect isn't cut off at the frame edge
+- the right number of props, in the right hands: count them on one frame at full size
+- no drawn effects (trails, sparks, glow) unless the action asked for them
+- it ends back in its start pose, if the action should
 
 If a take is wrong, use the `animation-feedback` levels (regenerating is level 3 or 4,
 after `versions.py archive`).
