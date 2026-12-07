@@ -159,6 +159,7 @@ Each of these caused a failed or partly failed clip.
 | jump, leap, hop high, somersault, flip | Leaves the frame, turns to the camera, blurs | The tucked squat; the engine lifts it |
 | Drama words: ultimate, huge, massive, focused, epic, powerful, gigantic | A dolly-in to a waist-up close-up | Plain sizes: "a big cut", "a club as long as she is tall" |
 | arms spread wide, opens the coat, throws the cape, folds the wings | Chest to the camera; clothing flies off and never returns; wings vanish | The arms' pose; "the coat never comes off" |
+| Loose words for clothing or shoes: drag, slip, flap, loose | The shoes came off in the first second and stayed on the floor | "{his} shoes stay on {his} feet the whole time" |
 | points it at, points at | A pointing finger appears | Say where the body part is |
 | a shuffle, footwork in the stance | An ordinary walk | A lunge and a step back, each done twice |
 | The key action in the last 1 to 2 seconds | It is never performed | Put it early; do it twice |

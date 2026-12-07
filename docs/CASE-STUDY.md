@@ -9,6 +9,26 @@ sprite animations of a 2D side-view brawler, from 2026-11-30 to 2026-12-05. It i
 estimates** at an assumed $0.05 to $0.08 per second of video; the project itself ran on a subscription whose limit
 counted videos, not seconds.
 
+## Update, 2026-12-07: the A/B test, and the next 22 clips
+
+The test that finding 1 below asked for was filmed on 2026-12-06, and it **did not confirm the seam**:
+
+| Clip | Start image | Prompt | Size at the end / 90th percentile |
+|---|---|---|---|
+| Character D, stance, old take | with the box (the seam) | old, no CAMERA block | 1.39 / 1.39 |
+| Character D, stance, test | seamless, 1792x1008 on the AI's own green | the same old prompt, word for word | **1.50 / 1.51**, left the frame in 16 frames |
+| Character E, stance, test | seamless | the same old prompt | **1.31** (old take with the box: 1.16) |
+| The caster enemy, 4 clips | seamless | **with** the CAMERA block first and the REMINDER line last | all under **1.10** |
+
+So the seamless start image alone did not stop the zoom; the **prompt wording did**. Six clips are not proof, but
+since then every clip has used both, and none has zoomed: a seventh character (22 more clips in 23 videos, 2026-12-06 and
+2026-12-07, about 13% of one week's allowance) was filmed with **22 of 22 clips clean on the first
+take** (size at the end 0.96 to 1.00). The only retake came from a wording fault, not the camera (a clip whose
+script said the shoes "drag" lost them; see `SCRIPT-PROMPTS.md`, section 8).
+
+Read finding 1 below with this in mind: keep the seamless start image (it costs nothing and keeps the picture
+clean), but treat the CAMERA block and the REMINDER line as the part that holds the camera.
+
 ## 0. Summary
 
 **Findings**
@@ -16,8 +36,8 @@ counted videos, not seconds.
    picture pasted onto a bigger green canvas, with a visible box of different green around the figure. Their clips
    grew by a median of **+15% by the end, and 16 of 45 zoomed more than 30%**. Start images without a seam (the AI's
    own wide image, or a cut-out figure on a flat canvas of the AI's own green) gave a median of **+0%, and 0 of 98
-   zoomed more than 30%**. The seam was only found afterwards. The cause is a strong correlation, not yet tested in
-   isolation.
+   zoomed more than 30%**. The seam was only found afterwards. The cause looked like a strong correlation; the A/B test of 2026-12-06
+   (see the update above) did not confirm it: the prompt's CAMERA block and REMINDER line are what held the camera.
 2. **68% of clips were clean on the first take and 91% were at least partly usable.** Most retakes came from
    choreography the model misread (12 of 40), turning to the camera (about 8) and zoom or close-ups (about 7).
 3. **The most expensive mistakes came before filming.** 24 videos were thrown away because a design changed after

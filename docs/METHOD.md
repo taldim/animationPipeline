@@ -54,7 +54,12 @@ a start image drawn three-quarter instead of side-on.
 ### The design
 
 - Make about three options that differ in how much costume is added, and let the owner pick one. Changes after the
-  pick are edits of that image, one change per edit.
+  pick are edits of that image. Several small fixes can go in one edit when they are numbered ("Change only these
+  things: 1) ... 2) ..."); in one project six numbered fixes (no earring, both hands on the grip, the sheath at the
+  hip, strict side view, ...) landed in one edit.
+- **Check every edit for changes you did not ask for.** Asked for a hat and more muscle, the AI also removed the
+  jacket's sleeves. Show the owner, and undo it in the next edit if they don't want it.
+- A tall (2:3) image fits a standing figure with a raised weapon better than a square one.
 - To keep one art style across characters, upload an approved design of another character and say it is "only a
   style reference: copy its drawing style, line weight, colouring and body proportions, but nothing of that
   character".
@@ -78,9 +83,10 @@ Every clip of a character starts from the **same file**. This was the largest si
 | A cut-out on pure `#00FF00`, small canvas (1280x704) | 29 | 1.01 | 8 | 7 |
 | A cut-out on the AI's own green, 1792x1008 | 44 | 1.00 | 0 | 0 |
 
-The seam was only found afterwards, by stretching the green channel of the start images. That the seam *causes*
-the zoom is a strong correlation, **not yet tested in isolation**: an A/B test (same prompt, old and new start
-image) is planned but not filmed.
+The seam was only found afterwards, by stretching the green channel of the start images. **The A/B test (2026-12-06)
+did not confirm it:** with the old prompt, the seamless image zoomed too (1.50 and 1.31), while clips with the CAMERA
+block first and the REMINDER line last stayed under 1.10 (`CASE-STUDY.md`, the update at the top). Keep the
+seamless image, but the prompt wording is what holds the camera: never cut those two parts.
 
 **The recipe that never zoomed (44 clips):**
 
@@ -155,10 +161,14 @@ First-take rate by kind of move, to help decide what to split out:
 
 ### Things that are never filmed
 
-- **Jumps.** Any jump left the frame. Air poses are filmed as "a very tight squat balanced on the toes, knees
+- **Jumps.** Almost every jump left the frame (one "hop no higher than the knees" stayed in, once). Air poses are filmed as "a very tight squat balanced on the toes, knees
   tucked, feet never leave the ground", and the game lifts the sprite.
 - **Travel.** Walks and runs are "on the spot, like on a treadmill, continuously, at least eight steps". A walk or
   run gets a whole clip to itself.
+- **A prop that appears only during attacks** (a chair, a bag the weapon comes out of). Never ask the AI to make it
+  appear. Make **two start images** of the same design, empty-handed and holding the prop: movement, hits and
+  blocks start from the empty one, attacks from the other. One clip of pulling the prop out gives a short
+  "whip-out" (two drawings) to play at the start of each attack, and the whole pull-out for the intro.
 - **Thrown objects.** Film the throw with the object still in the hand. Cut the object from a frame where it is
   held still, and let the game fly it.
 - **Effects.** Every filmed effect was drawn badly or baked into the body frames. Effects are separate images (on

@@ -64,7 +64,20 @@ Notes from one project's run of about 200 image-to-video clips on one subscripti
   worked.
 - **Extend** continued from the exact last frame, but in the one try the character turned
   to the camera and gained a prop.
-- **Start image:** a figure inside a box of a different green went with zooming in.
-  Use `pipeline/start_image.py` (see "The start image" in `docs/PIPELINE.md`).
+- **Start image:** a figure inside a box of a different green went with zooming in, but an
+  A/B test (2026-12-06) showed the seamless image zooms too with an old prompt. What held the
+  camera was the prompt's CAMERA block first and REMINDER line last. Still use
+  `pipeline/start_image.py` for a clean picture (see "The start image" in `docs/PIPELINE.md`).
+- **Typed prompts can lose their start.** Typing a long prompt into the "Describe your
+  edit" box once kept only its last 200 of 870 characters. Put the text in at once (paste,
+  or a script's insertText) and read the box's length back before sending.
+- **Submit once.** Clicking Submit can start the video while the page stays on the
+  composer; a second click made a second video. Wait for "Generating" or a new post URL.
+- **Images (2026-12-07):** a text-and-reference image prompt returned one picture, not
+  four. Aspect ratios include 2:3 (good for a standing design). Image prompts and edits
+  did not move the weekly usage figure.
+- **Usage:** the dashboard's billing page shows the weekly included usage as a whole
+  percent; a 15 s 720p video took about 0.5 to 0.75%. "Additional usage" (paid credits)
+  stays off unless the owner chooses it.
 - **Image to video changes the size:** a 1792x1008 start image gives a 1280x704 video at
   720p, so measure clips against the image in fractions of the frame, not pixels.

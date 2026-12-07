@@ -53,7 +53,11 @@ Every clip of the character uses this one file.
 - [ ] It contains none of the "never write" words (`SCRIPT-PROMPTS.md`, section 8). Run a text search,
       or let `pipeline/script_prompt.py` warn.
 - [ ] It is under about 3,000 characters.
+- [ ] **The whole prompt is in the box:** read the box's text length back (a script, or select all) and compare it
+      with the file. Typed text can lose its start.
 - [ ] The composer shows the right mode, resolution and length **just before** you submit.
+- [ ] Submit **once**, then confirm the job started ("Generating", or the page moved to a new post). A second click
+      makes a second video.
 
 ## E. The test clip (the first clip of a character)
 
